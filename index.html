@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reklam Test Sitesi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 100px; /* Yapışkan alt reklam için boşluk */
+    }
+
+    /* Üst Bilgi ve Kontrol Paneli */
+    header {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .stat-box strong {
+      color: var(--accent-2);
+    }
+
+    /* Ana Sayfa Yerleşimi */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .top-ad-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reklam Alanları */
+    .ad-slot {
+      position: relative;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(30, 41, 59, 0.85),
+        rgba(30, 41, 59, 0.85) 12px,
+        rgba(15, 23, 42, 0.85) 12px,
+        rgba(15, 23, 42, 0.85) 24px
+      );
+      border: 2px dashed var(--accent);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .ad-slot:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .ad-label {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .ad-size-tag {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 0.68rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .ad-placeholder-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    .ad-placeholder-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Standart Boyutlar */
+    .slot-728x90 {
+      width: 100%;
+      max-width: 728px;
+      height: 90px;
+    }
+
+    .slot-300x250 {
+      width: 300px;
+      max-width: 100%;
+      height: 250px;
+    }
+
+    .slot-300x600 {
+      width: 300px;
+      max-width: 100%;
+      height: 600px;
+    }
+
+    .slot-fluid {
+      width: 100%;
+      min-height: 110px;
+    }
+
+    /* İçerik Kartları */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    /* Özel Reklam Kodu / Görsel Enjekte Kutusu */
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    button.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Yapışkan Alt Reklam (Sticky Footer) */
+    .sticky-footer-ad {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 17, 32, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 60;
+    }
+
+    .close-sticky {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .log-list {
+      list-style: none;
+      max-height: 160px;
+      overflow-y: auto;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .log-list li {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      color: var(--muted);
+    }
+
+    .log-list li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>Reklam Test Laboratuvarı</span>
+        <span class="badge">YEREL TEST</span>
+      </div>
+      <div class="stats">
+        <div class="stat-box">Görünen Alan: <strong id="activeSlotCount">0</strong></div>
+        <div class="stat-box">Test Tıklama: <strong id="clickCount">0</strong></div>
+        <div class="stat-box">Reklam Engelleyici: <strong id="adblockStatus">Kontrol ediliyor...</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Üst Leaderboard Reklam -->
+    <div class="top-ad-wrapper">
+      <div class="ad-slot slot-728x90" data-slot-name="Üst Leaderboard">
+        <span class="ad-label">Reklam</span>
+        <span class="ad-size-tag">728×90</span>
+        <div class="ad-placeholder-title">Üst Banner / Leaderboard Alanı</div>
+        <div class="ad-placeholder-sub">Tıklayarak test tıklaması kaydedin</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Sol Ana Kolon -->
+      <div>
+        <section class="card">
+          <h2>Özel Reklam Kodu / HTML / Görsel Testi</h2>
+          <p>
+            Kendi reklam kodunu (örneğin bir HTML bloğu, banner görseli veya test scripti) aşağıya yapıştırıp seçili alana yerleştirebilirsin.
+          </p>
+          <label for="targetSlot" style="display:block; font-size:0.85rem; margin-bottom:6px; color:var(--muted);">
+            Hedef Reklam Alanı:
+          </label>
+          <input id="targetSlot" type="text" list="slotOptions" value="İçerik İçi Reklam" />
+          <datalist id="slotOptions">
+            <option value="Üst Leaderboard"></option>
+            <option value="İçerik İçi Reklam"></option>
+            <option value="Sağ Kutu (300x250)"></option>
+            <option value="Sağ Dikey (300x600)"></option>
+            <option value="Alt Yapışkan Reklam"></option>
+          </datalist>
+
+          <textarea id="customAdCode" placeholder='<div style="width:100%;height:100%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;">ÖZEL TEST REKLAMI</div>'></textarea>
+
+          <div class="btn-row">
+            <button id="injectBtn" type="button">Kodu Alana Yerleştir</button>
+            <button id="sampleBannerBtn" class="secondary" type="button">Örnek Banner Bas</button>
+            <button id="resetAllBtn" class="secondary" type="button">Tüm Alanları Sıfırla</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Örnek Makale İçeriği</h2>
+          <p>
+            Bu alan gerçek bir haber veya blog sayfasındaki okuma akışını simüle eder. Reklam yerleşimlerinin metin hizasını bozup bozmadığını, kaydırma sırasında sayfa zıplaması (CLS) oluşturup oluşturmadığını gözlemleyebilirsin.
+          </p>
+          <p>
+            Mobil ve masaüstü genişliklerde pencereyi yeniden boyutlandırarak esnek alanların nasıl davrandığını test et.
+          </p>
+        </section>
+
+        <!-- İçerik İçi Reklam -->
+        <div class="ad-slot slot-fluid" data-slot-name="İçerik İçi Reklam">
+          <span class="ad-label">Sponsorlu</span>
+          <span class="ad-size-tag">In-Article / Fluid</span>
+          <div class="ad-placeholder-title">İçerik İçi Reklam Alanı</div>
+          <div class="ad-placeholder-sub">Makale paragrafları arasına yerleştirilen test alanı</div>
+        </div>
+
+        <section class="card" style="margin-top:20px;">
+          <h2>Etkinlik Günlüğü</h2>
+          <ul id="eventLog" class="log-list">
+            <li>Test sayfası yüklendi.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Sağ Kenar Çubuğu (Sidebar) -->
+      <aside class="sidebar">
+        <div class="ad-slot slot-300x250" data-slot-name="Sağ Kutu (300x250)">
+          <span class="ad-label">Reklam</span>
+          <span class="ad-size-tag">300×250</span>
+          <div class="ad-placeholder-title">Medium Rectangle</div>
+          <div class="ad-placeholder-sub">Kenar çubuğu kutu alanı</div>
+        </div>
+
+        <div class="ad-slot slot-300x600" data-slot-name="Sağ Dikey (300x600)">
+          <span class="ad-label">Reklam</span>
+          <span class="ad-size-tag">300×600</span>
+          <div class="ad-placeholder-title">Half Page / Dikey Alan</div>
+          <div class="ad-placeholder-sub">Yüksek dikey banner simülasyonu</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Alt Yapışkan (Sticky) Reklam -->
+  <div id="stickyFooter" class="sticky-footer-ad">
+    <div class="ad-slot" data-slot-name="Alt Yapışkan Reklam" style="width:100%; max-width:728px; height:56px; padding:4px 10px;">
+      <span class="ad-label">Reklam</span>
+      <span class="ad-size-tag">Sticky</span>
+      <div class="ad-placeholder-title" style="font-size:0.85rem; margin-top:4px;">Alt Yapışkan Reklam Alanı</div>
+    </div>
+    <button id="closeStickyBtn" class="close-sticky" type="button" title="Kapat">✕</button>
+  </div>
+
+  <script>
+    const slots = Array.from(document.querySelectorAll('.ad-slot'));
+    const initialSlotHTML = new Map(slots.map(el => [el.dataset.slotName, el.innerHTML]));
+    const eventLog = document.getElementById('eventLog');
+    const clickCountEl = document.getElementById('clickCount');
+    const activeSlotCountEl = document.getElementById('activeSlotCount');
+    const adblockStatusEl = document.getElementById('adblockStatus');
+
+    let clicks = 0;
+
+    function logEvent(msg) {
+      const time = new Date().toLocaleTimeString('tr-TR');
+      const li = document.createElement('li');
+      li.textContent = `[${time}] ${msg}`;
+      eventLog.prepend(li);
+    }
+
+    function updateSlotCount() {
+      const visibleCount = slots.filter(el => el.offsetParent !== null).length;
+      activeSlotCountEl.textContent = visibleCount;
+    }
+
+    // Tıklama takibi
+    slots.forEach(slot => {
+      slot.addEventListener('click', () => {
+        clicks += 1;
+        clickCountEl.textContent = clicks;
+        logEvent(`Tıklama kaydedildi: "${slot.dataset.slotName}" (Toplam: ${clicks})`);
+      });
+    });
+
+    // Özel reklam kodu yerleştirme
+    document.getElementById('injectBtn').addEventListener('click', () => {
+      const targetName = document.getElementById('targetSlot').value.trim();
+      const code = document.getElementById('customAdCode').value.trim();
+      const targetEl = slots.find(s => s.dataset.slotName.toLowerCase() === targetName.toLowerCase());
+
+      if (!targetEl) {
+        logEvent(`Alan bulunamadı: "${targetName}"`);
+        return;
+      }
+      if (!code) {
+        logEvent('Yerleştirilecek kod boş.');
+        return;
+      }
+
+      targetEl.innerHTML = `<span class="ad-label">Özel Kod</span>${code}`;
+      logEvent(`Özel içerik eklendi -> "${targetEl.dataset.slotName}"`);
+    });
+
+    // Örnek banner butonu
+    document.getElementById('sampleBannerBtn').addEventListener('click', () => {
+      document.getElementById('customAdCode').value =
+        '<div style="width:100%;height:100%;background:linear-gradient(90deg,#0284c7,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;border-radius:8px;"><span>🔥 ÖRNEK KAMPANYA BANNERİ</span><span style="background:rgba(0,0,0,0.25);padding:4px 10px;border-radius:6px;font-size:0.8rem;">İncele</span></div>';
+      logEvent('Örnek banner kodu editöre dolduruldu.');
+    });
+
+    // Sıfırlama
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      slots.forEach(el => {
+        el.innerHTML = initialSlotHTML.get(el.dataset.slotName);
+      });
+      document.getElementById('stickyFooter').style.display = 'flex';
+      clicks = 0;
+      clickCountEl.textContent = '0';
+      updateSlotCount();
+      logEvent('Tüm reklam alanları varsayılan haline döndürüldü.');
+    });
+
+    // Sticky reklam kapatma
+    document.getElementById('closeStickyBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('stickyFooter').style.display = 'none';
+      updateSlotCount();
+      logEvent('Alt yapışkan reklam kapatıldı.');
+    });
+
+    // Basit reklam engelleyici kontrolü
+    function checkAdBlock() {
+      const bait = document.createElement('div');
+      bait.className = 'adsbox ad-placement doubleclick ad-banner';
+      bait.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
+      document.body.appendChild(bait);
+
+      requestAnimationFrame(() => {
+        const blocked =
+          bait.offsetParent === null ||
+          bait.offsetHeight === 0 ||
+          getComputedStyle(bait).display === 'none';
+
+        adblockStatusEl.textContent = blocked ? 'Aktif / Algılandı' : 'Pasif';
+        adblockStatusEl.style.color = blocked ? 'var(--warn)' : 'var(--accent-2)';
+        bait.remove();
+      });
+    }
+
+    updateSlotCount();
+    checkAdBlock();
+    window.addEventListener('resize', updateSlotCount);
+  </script>
+</body>
+  </html>
+  
